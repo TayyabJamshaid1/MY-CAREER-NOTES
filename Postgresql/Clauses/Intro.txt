@@ -52,5 +52,3 @@ d)second character should be a : select * from employees where fname like '_a%';
 Example 2:
 Mjy wo employees du jin k department k name ki length srf 2 characters hu
 select * from employees where dept like '__'  //_ underscore represents a length
-
-
