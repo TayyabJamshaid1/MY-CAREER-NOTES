@@ -28,3 +28,26 @@ d)Drop any modification
 alter table employees alter column fname drop not null;
 alter table employees alter column dept drop default;
 
+
+-------------------------------------------------------
+Important distinction for auto increment attribute( normally use in ids)
+
+1-For a new table (recommended):
+CREATE TABLE courses (
+    id SERIAL PRIMARY KEY,
+    course_name VARCHAR(100) NOT NULL
+);
+
+
+Important: Your courses.id column is already defined as SERIAL PRIMARY KEY in your original CREATE TABLE query. That means it is already auto-incrementing. You don't need to alter it!
+
+
+2-If you want to set an existing column as auto-incrementing:
+CREATE SEQUENCE courses_id_seq;
+
+ALTER TABLE courses
+ALTER COLUMN id SET DEFAULT nextval('courses_id_seq');
+
+
+If the table already contains records, synchronize the sequence:
+SELECT setval('courses_id_seq', COALESCE((SELECT MAX(id) FROM courses), 1));
