@@ -1,1 +1,34 @@
 To understand many to many relationship,lets take an example of courses and students.One student can take multiple courses and one course can be taken by multiple students. Now the question is,how we can manage many to many relationship in tables? As we know, 2 tables(students and courses) already created,for many to many relationship,we will create another third table named student_course with both foreign keys of  both tables.If you do not create third table in many to many relationship,then data will be very repititaive
+
+
+Queries:
+create table students(id serial primary key,name varchar(100) not null);
+create table courses(id serial primary key,course_name varchar(100) not null);
+create table course_enrollment(std_id int not null,c_id int not null,foreign key(std_id) references students(id),foreign key(c_id) references courses(id));
+alter table course_enrollment add column enrollment_date date default current_date;
+SELECT setval('courses_id_seq', COALESCE((SELECT MAX(id) FROM courses), 1));
+select * from course_enrollment;
+alter table course_enrollment add column id Serial not null;
+
+Task 1:
+Now,we have 3 tables, students,courses,course_enrollment.I want that to show each user name with course along with fees.
+
+Solution:
+select c.course_name,c.fees,s.name from course_enrollment as e
+inner join students as s on s.id=e.std_id
+inner join courses  as c on c.id=e.c_id; 
+
+Task 2 :
+Each student ka total courses ki fees ka kharcha kitna bna
+
+select s.name,sum(c.fees) as total_fees from course_enrollment as e
+inner join students as s on s.id=e.std_id
+
+
+Task 3:
+Har Saal kitny admission huay
+
+select e.enrollment_date,count(e.enrollment_date) as yearAdmission from course_enrollment as e
+inner join students as s on s.id=e.std_id
+inner join courses  as c on c.id=e.c_id group by e.enrollment_date;
+inner join courses  as c on c.id=e.c_id group by s.name;
