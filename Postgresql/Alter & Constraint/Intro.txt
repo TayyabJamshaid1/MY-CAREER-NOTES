@@ -51,3 +51,5 @@ ALTER COLUMN id SET DEFAULT nextval('courses_id_seq');
 
 If the table already contains records, synchronize the sequence:
 SELECT setval('courses_id_seq', COALESCE((SELECT MAX(id) FROM courses), 1));
+
+

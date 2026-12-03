@@ -10,6 +10,29 @@ SELECT setval('courses_id_seq', COALESCE((SELECT MAX(id) FROM courses), 1));
 select * from course_enrollment;
 alter table course_enrollment add column id Serial not null;
 
+--------------------------------------------------------------------------
+
+Understand how the queries/joins should be written
+Step 1:
+Kabhi b starting mei columns mat likhain,like s.name etc ,phly hamesha us jagah ko chor dein aur us table ko phly likhy jis mei apka data common ha ,in our case it is course_enrollment,is mei c_id & std_id dono ha,
+Syntax:
+select        from course_enrollment as e 
+
+Step 2:
+Ab bari bari tables ko join karty jai,jin jin ka data chahiye
+Syntax:
+select     from course_enrollment as e
+inner join students as s on s.id=e.std_id
+inner join courses  as c on c.id=e.c_id; 
+
+Step 3:
+Saray tables likhny k bad ab columns select kary,kis kis data ko represent krwana ha
+Syntax:
+select c.course_name,c.fees,s.name from course_enrollment as e
+inner join students as s on s.id=e.std_id
+inner join courses  as c on c.id=e.c_id; 
+
+----------------------------------------------------------------------------
 Task 1:
 Now,we have 3 tables, students,courses,course_enrollment.I want that to show each user name with course along with fees.
 
