@@ -32,6 +32,9 @@ update person set name ='ali' where id=102;
 //delete data
 delete from person where id=102;
 
+//delete all data from table
+truncate table person cascade;
+
 
 
 
