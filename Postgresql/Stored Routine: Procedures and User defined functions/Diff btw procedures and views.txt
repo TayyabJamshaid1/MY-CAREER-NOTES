@@ -1,0 +1,37 @@
+Diff btw views and procedures?
+
+Jab b humny kisi qism ka crud operations perform krny hu aur wo multiple hu then use procedures aur jab b humny same data ko repitative times srf dkhna hu then use views
+
+=>Think of a procedure as a reusable set of instructions that can perform actions.
+
+Examples:
+- Insert a customer.
+- Create an order.
+- Update product prices.
+- Delete inactive customers.
+- Perform multiple database operations together.
+
+while Think of a view as a saved SELECT query that you can use like a table.
+
+
+Real world example:
+Procedure: Place an order
+Performs actions
+1. Check product availability.
+2. Insert a new order.
+3. Insert order items.
+4. Update product inventory.
+One call can execute the entire workflow.
+
+View: Customer order history
+Displays data
+1. Get customer name.
+2. Get order date.
+3. Get purchased products.
+4. Display quantities and prices.
+One SELECT retrieves the organized information.
+
+
+Remember this simple rule:
+- Procedure = I want the database to DO something.
+- View = I want the database to SHOW me something.

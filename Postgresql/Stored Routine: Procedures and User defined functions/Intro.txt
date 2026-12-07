@@ -1,0 +1,28 @@
+Why we need procedures?
+Let suppose,hum ny day 1 mei koi query or set of queries execute ki,next day hum aiy aur ab hamai dobara wohi queries execute krni ha,tu hamai wo queries dobara likhni pary gi,tu solve this issue,we use procedures.Procedures mai hum apny queries likh lty ha aur jab mrzi chahy isy call kr k execute kr skty ha
+
+Definition:
+"An sql statement or a set of sql statements that can be stored on database server which cam be call no of times"
+
+Types of Procedures:
+a)Stored Procedure
+b)User defined function
+
+------------------------------------------------
+Stored Procedure:
+Set of sql statements and procedural logic that can perform operations such as inserting,updating,deleting & querying data.
+
+//replace ko is liye likhty ha kyu k agr already procedure bna ha tu usy replace kr dy
+
+//$$ Everything between these two dollar signs is part of my procedure's body. Don't treat its semicolons as the end of the overall CREATE PROCEDURE statement.Simply,$$ is liye use krty ha kyu k procedure statements mei hamai bar bar semicolon use krna prta ha,normally jab b hum semicolon ka use krty ha tu uska matlab ye huta ha k statement complete hu chuki ha mgr yaha hum aisa ni chahty,hum chahty ha k procedure ki tamam statements without error chly,tab tak ye semicolon wala rule bhol jao,jesy he $$ dobara dkho,is rule ko again adopt kr lo
+
+Syntax:
+
+create or replace procedure updatePrice(upcomingid int,upcomingprice numeric)
+language plpgsql
+As $$
+begin
+update products set price=upcomingprice where id=upcomingid;
+end;
+$$;
+call updatePrice(10,2000);   //now we can call it multiple times and execute our data as needed
