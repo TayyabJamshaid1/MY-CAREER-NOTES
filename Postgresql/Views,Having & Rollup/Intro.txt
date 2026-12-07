@@ -1,0 +1,66 @@
+Why we want views?
+let suppose,ap ny ek bari query likhi,phr apny usy remove kr dia,phr kuch dair bad apko dobara us query ki zrort pari,ab apko dobara us query ko likhny ki zrort pary gi,is chez sy bachny k liye hum views ka use krty ha 
+
+Syntax:
+create view billing_info as
+select c.name,p.p_name,p.price as product_price,oi.order_id,oi.quantity ,o.order_date,oi.quantity * p.price as total_bill from order_items as oi 
+inner join orders as o on o.id=oi.order_id
+right join products as p on p.id=oi.prod_id
+inner join customers as c on c.id=o.cust_id;
+
+now,if we want to see data,use below syntax
+select * from billing_info;
+
+
+ab apko dobara wo query likhny ki zrort ni,us query ko  apny view ki sorat mei save kr lia ha.
+
+Imp:
+=>View is stored as a temporary tables,thats why it is not seen in tables as like others
+=>Remeber,ye query table k data ko save ni rkhti,is liye ye current data k hisab sy he hr dfa result dy gi.
+=>In termonal,you can see all views by
+\dv;
+=>if you want to see tables,then use below
+\dt;
+
+-----------------------------------------
+Having Clause:
+Jab b ap group by user krty hu,us group by sy jo apko result milta ha,us result mei agr apko koi condition lgani ha,then use having clause
+
+Let suppose,if we want to see,how much bill has been made for each user
+ select name,sum(total_bill) from billing_info group by name;
+ 
+ similarly,if we want to see,how much each product has been saled
+  select p_name,sum(total_bill) from billing_info group by p_name;
+  
+  now if we want ,srf wo users du jin ki sale 34000 sy zyada hu,
+   select name,sum(total_bill) from billing_info group by name having sum(total_bill) >34000 ;
+
+------------------------------------------
+Group by roll up:
+Why we need it?
+Let suppose ,agr hamai hamaray table k column ka total value show krwani ha then use this,like sari products ka total bill or saray users ka total bill
+
+Syntax:
+select p_name,sum(total_bill) from billing_info group by rollup(p_name);
+
+now total will be appeared on top
+
+p_name          sum
+[null]	        608000
+"Webcam"	7500
+
+now ,if we want that it should be appeared on bottom,then use order by below syntax
+select p_name,sum(total_bill) as total_bill from billing_info group by rollup(p_name) order by total_bill;
+
+p_name          sum
+"Webcam"	7500
+[null]	        608000
+
+now,if we want that instead of showing null,here total bill should be shown then use coalesce function
+
+select coalesce(p_name,'Total bill'),sum(total_bill) as total_bill from billing_info group by rollup(p_name) order by total_bill;
+
+p_name          sum
+"Webcam"	7500
+Total bill      608000
+
