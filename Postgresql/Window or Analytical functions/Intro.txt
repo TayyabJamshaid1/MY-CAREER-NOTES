@@ -1,0 +1,39 @@
+=>Definition:
+Window function also known as analytic functions allow you to perform calculations across a set of rows related to a current row
+
+Defined by an OVER() clause.
+
+=>Why we need window/analytical functions?
+Now the point is calculations can also be done by aggregate functions then why what is need of analytic functions.Answer is ,when you do
+select sum(salary) from employees;
+it calculate the sum and return the answer in 1 row,remove the other row data
+
+now if we do with analytical approach,it will also show the other data as well as the calculation.
+
+select *,sum(salary) over() from employees; //it will show the sum along with other info.
+
+=>Control on Over function:
+We can also make a control on over function.Let suppose,hum chahty ha k salary k hisab sy sort krta jai aur sath sath salary ko sum b krta jai.For
+
+select fname,salary,sum(salary) over(order by salary) from employees; (see image orderBySalary.png)
+
+Benefits:
+1)We can use advanced analytics like running totals,moving averages,rank calculations and cumulative distributions.
+
+a)Running Totals:
+select fname,salary,sum(salary) over(order by salary) from employees;
+
+b)Moving averages:
+select fname,salary,avg(salary) over(order by salary) from employees;
+
+c)Row Number:
+Ab har row mei uska number b as a column sath aiy ga
+select fname,salary,row_number() over() from employees;
+
+also we can show our result in ascending order of fname 
+select fname,salary,row_number() over(order by fname) from employees;
+
+d)Partition by(reciprocal of group by)
+It is used in analytical calculations
+select fname,dept,row_number() over(partition by dept) from employees; (See image)
+  
