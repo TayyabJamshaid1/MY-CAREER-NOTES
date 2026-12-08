@@ -26,3 +26,40 @@ update products set price=upcomingprice where id=upcomingid;
 end;
 $$;
 call updatePrice(10,2000);   //now we can call it multiple times and execute our data as needed
+
+-------------------------------------------------
+Custom test query:
+i want that products which has the most greater price
+select count(*) as total,p_name,price from products group by price,p_name having price>=(select max(price) from products);
+--------------------------------------------------
+User defined function:
+Here we will create our own custom function where we can also run multiple operations but here benefit is that here we can also return a value
+ 
+ Syntax:
+ create or replace function highestprice()
+returns table(total bigInt,name varchar,incomingprice int)
+as $$
+begin
+return query
+select count(*) as total,p_name,price from products as p group by price,p_name having price>=(select max(price) from products);
+end;
+$$ language plpgsql;
+
+//How to call it?
+ select * from highestprice();
+
+
+Rules in user defined function:-
+
+Remember these PostgreSQL rules:
+Situation	                             What to use
+Change function body	                     CREATE OR REPLACE FUNCTION
+Change return data types	             DROP FUNCTION then CREATE FUNCTION
+Change function name	                     Drop old function and create new one
+Change input parameters	                     Usually create a new function signature
+
+Important learning point: CREATE OR REPLACE replaces the function definition, but it cannot change the function's existing return row structure.
+
+Syntax to drop a function:
+drop function highestprice();
+
