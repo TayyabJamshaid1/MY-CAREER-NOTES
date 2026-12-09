@@ -1,0 +1,30 @@
+Problem 1:Find employees whose salary is greater than the average salary of their own department.
+select dept,fname,salary from employees as e1 where salary>(select avg(salary) from employees as e2 where e2.dept=e1.dept);
+
+Problem 2:Find employees whose salary is equal to the maximum salary in their respective departments.
+select dept,fname,salary from employees as e1 where salary=(select max(salary) from employees as e2 where e2.dept=e1.dept);
+
+Problem 3: Employees earning less than department average
+select dept,fname,salary from employees as e1 where salary<(select avg(salary) from employees as e2 where e2.dept=e1.dept);
+
+Problem 4: Employees earning more than their manager
+select dept,fname,salary from employees as e1 where salary>(select salary from employees as e2 where e2.id=e1.manager_id);
+
+Problem 5:Find employees who earn more than at least one other employee in their own department.
+select dept,fname,salary from employees as e1 where salary>(select min(salary) from employees as e2 where e2.dept=e1.dept);
+
+Problem 6:Using the orders table, find orders whose amount is greater than the average order amount of that same customer.
+select * from orders as o1 where o1.amount>(select avg(o2.amount) from orders as o2 where o2.customer_id=o1.customer_id);
+
+Problem 7:Find employees whose salary is the second-highest distinct salary in their department.
+select dept,fname,salary from employees as e1 where salary=(select distinct(salary) from employees as e2 where e2.dept=e1.dept order by salary desc offset 1 limit 1);
+
+Problem 8:Find customers who have at least one order whose amount is greater than their own average order amount.
+SELECT DISTINCT o1.customer_id
+FROM orders AS o1
+WHERE o1.amount > (
+    SELECT AVG(o2.amount)
+    FROM orders AS o2
+    WHERE o2.customer_id=o1.customer_id
+);
+
