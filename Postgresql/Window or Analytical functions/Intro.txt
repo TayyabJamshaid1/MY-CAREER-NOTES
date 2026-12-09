@@ -34,6 +34,41 @@ also we can show our result in ascending order of fname
 select fname,salary,row_number() over(order by fname) from employees;
 
 d)Partition by(reciprocal of group by)
-It is used in analytical calculations
+It is used in analytical calculations.We will used partition by only on that column where repitative values are there(just like group)
 select fname,dept,row_number() over(partition by dept) from employees; (See image)
+
+e)Rank & dense_rank
+If we did not pass any criteria,then ye sab ko by default 1 rank dy dy ga
+select fname,dept,rank() over() from employees;
+
+now,make a scenario ,if we want k jis ki sab sy zyada salary ha,uska rank first aiy then aisy he rank chlta jai
+
+select fname,dept,salary,rank() over(order by salary desc) from employees;
+
+now,it will make problem when salaries are same,see image
+Because two employees already occupied rank 1, so PostgreSQL skips rank 2.This is called a gap in ranking.
+
+=>dense_rank
+gap in ranking is solved by dense rank
+select fname,dept,salary,dense_rank() over(order by salary desc) from employees;
   
+Final takeaway:
+- RANK() = Same values get the same rank, but subsequent ranks are skipped.
+- DENSE_RANK() = Same values get the same rank, but subsequent ranks are not skipped.  
+
+
+f)lag
+lag ka matlab "pichay huna" huta ha,means mere sy phly knsi value ha,is hisab sy sab sy first row ka lag by default null hu ga .
+select fname,salary,lag(salary) over() from employees;
+
+g)lead
+lead ka matlab mere sy agli value knsi ha,is hisab sy sab sy last row ka lead by default null hu ga .
+select fname,salary,lead(salary) over() from employees;
+
+Real life scenario:
+let suppose,mjy ye maloom krna ha k meri salary aur mere sy next employee ki salary mei kitna difference ha,tab hum in functions ka use kr skty ha
+
+select fname,salary,(salary-lead(salary) over(order by salary desc)) as salary_difference from employees;
+
+
+
